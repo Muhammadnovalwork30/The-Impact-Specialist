@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — The Impact Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg: #F5F2EE;
+  --bg2: #EDEDEA;
+  --surface: #FFFFFF;
+  --surface2: #F0EDE8;
+  --text: #1A1714;
+  --text2: #5C5651;
+  --text3: #9C9691;
+  --accent: #C8823A;
+  --accent2: #E8A85A;
+  --accent-light: rgba(200,130,58,0.12);
+  --border: rgba(26,23,20,0.1);
+  --border2: rgba(26,23,20,0.06);
+  --shadow: 0 4px 40px rgba(26,23,20,0.08);
+  --shadow-lg: 0 20px 80px rgba(26,23,20,0.12);
+  --nav-h: 72px;
+  --radius: 16px;
+  --radius-sm: 8px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0E0D0B;
+  --bg2: #161410;
+  --surface: #1C1A16;
+  --surface2: #242018;
+  --text: #F0EDE8;
+  --text2: #A09890;
+  --text3: #605850;
+  --accent: #E8A85A;
+  --accent2: #F5C27A;
+  --accent-light: rgba(232,168,90,0.12);
+  --border: rgba(240,237,232,0.08);
+  --border2: rgba(240,237,232,0.04);
+  --shadow: 0 4px 40px rgba(0,0,0,0.3);
+  --shadow-lg: 0 20px 80px rgba(0,0,0,0.4);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ===== CURSOR ===== */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s, width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.5;
+}
+body:has(a:hover) .cursor { width: 14px; height: 14px; }
+body:has(a:hover) .cursor-ring { width: 52px; height: 52px; opacity: 0.25; }
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  z-index: 1000;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(245,242,238,0.85);
+  border-bottom: 1px solid var(--border2);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+[data-theme="dark"] nav {
+  background: rgba(14,13,11,0.85);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text2);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-controls {
+  display: flex; align-items: center; gap: 12px;
+}
+
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all var(--transition);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.nav-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.menu-toggle {
+  display: none;
+  width: 40px; height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 18px; height: 1.5px;
+  background: var(--text);
+  transition: all var(--transition);
+}
+
+/* ===== MOBILE NAV ===== */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: var(--surface);
+  z-index: 999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 40px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.mobile-nav.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.mobile-nav a {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color var(--transition);
+}
+
+.mobile-nav a:hover { color: var(--accent); }
+
+/* ===== SECTIONS ===== */
+section {
+  min-height: 100vh;
+  padding: calc(var(--nav-h) + 34px + 80px) 48px 80px;
+  position: relative;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ===== MARQUEE BANNER ===== */
+.marquee-wrap {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  z-index: 900;
+  background: var(--accent);
+  overflow: hidden;
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: marquee-scroll 18s linear infinite;
+  gap: 0;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 32px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.marquee-item::after {
+  content: '★';
+  font-size: 0.55rem;
+  opacity: 0.6;
+}
+
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== HERO ===== */
+#home {
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  overflow: hidden;
+  padding-top: calc(var(--nav-h) + 34px + 60px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.55fr 1fr;
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+/* === PHOTO COLUMN === */
+.hero-photo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 3/4;
+  border-radius: 200px 200px 140px 140px;
+  overflow: hidden;
+  background: var(--surface2);
+  border: 3px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.hero-photo-frame:hover {
+  border-color: var(--accent);
+  box-shadow: 0 30px 80px rgba(200,130,58,0.2);
+}
+
+.hero-photo-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+
+.hero-photo-frame:hover img {
+  transform: scale(1.04);
+}
+
+/* Placeholder when no image */
+.photo-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(160deg, var(--surface2) 0%, var(--bg2) 100%);
+  color: var(--text3);
+}
+
+.photo-placeholder-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+}
+
+.photo-placeholder-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.5;
+  padding: 0 16px;
+}
+
+.photo-upload-hint {
+  font-size: 0.75rem;
+  color: var(--text3);
+  text-align: center;
+  line-height: 1.5;
+  max-width: 200px;
+}
+
+.photo-upload-hint span {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Hidden file input */
+#photoInput { display: none; }
+
+.photo-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(200,130,58,0.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity var(--transition);
+  cursor: pointer;
+  border-radius: inherit;
+  font-size: 1.4rem;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+}
+
+.hero-photo-frame:hover .photo-hover-overlay {
+  opacity: 1;
+}
+
+.photo-hover-overlay span:first-child {
+  font-size: 1.8rem;
+}
+
+/* fix frame to be relative for absolute children */
+.hero-photo-frame {
+  position: relative;
+}
+
+  position: absolute;
+  bottom: 20px; right: -10px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  animation: pulse-dot 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,100% { transform: scale(1); opacity:1; }
+  50% { transform: scale(1.25); opacity:0.7; }
+}
+
+.hero-left { order: 1; }
+.hero-photo-col-wrap { order: 2; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--text2);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.2s forwards;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #4CAF50;
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.3); }
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.35s forwards;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-subtext {
+  font-size: 1.05rem;
+  color: var(--text2);
+  line-height: 1.75;
+  max-width: 460px;
+  margin-bottom: 40px;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.5s forwards;
+}
+
+.hero-cta {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.65s forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center; gap: 10px;
+  padding: 14px 28px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 100px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition);
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 4px 24px rgba(200,130,58,0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(200,130,58,0.45);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center; gap: 10px;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Hero right: stats + logo strip */
+.hero-right {
+  display: flex; flex-direction: column; gap: 28px;
+  opacity: 0;
+  animation: fadeIn 0.9s 0.8s forwards;
+  order: 3;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--border2);
+}
+
+.stat-card {
+  background: var(--surface);
+  padding: 28px 24px;
+  transition: background var(--transition);
+}
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text3);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.logo-strip {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+}
+
+.logo-strip-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+
+.logo-row {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+
+.logo-chip {
+  display: inline-flex;
+  align-items: center; gap: 6px;
+  padding: 7px 14px;
+  background: var(--bg2);
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text2);
+  border: 1px solid var(--border2);
+  transition: all var(--transition);
+}
+
+.logo-chip:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ===== SECTION LABELS ===== */
+.section-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.section-eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px; height: 1px;
+  background: var(--accent);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text2);
+  line-height: 1.75;
+  max-width: 540px;
+  font-weight: 300;
+}
+
+/* ===== CAREER TIMELINE ===== */
+#career {
+  background: var(--bg2);
+}
+
+.timeline {
+  position: relative;
+  margin-top: 60px;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 48px 40px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -5px; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg2);
+  transition: background var(--transition);
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--accent2);
+  transform: scale(1.3);
+}
+
+.timeline-period {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.timeline-role {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.timeline-company {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text2);
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+
+.timeline-desc {
+  font-size: 0.95rem;
+  color: var(--text2);
+  line-height: 1.7;
+  max-width: 600px;
+  font-weight: 300;
+}
+
+.impact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px 14px;
+  background: var(--accent-light);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ===== PROJECTS ===== */
+#projects {
+  background: var(--bg);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.project-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border2);
+  transition: all var(--transition);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.project-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.project-top {
+  padding: 32px;
+  border-bottom: 1px solid var(--border2);
+}
+
+.project-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.project-tag-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  padding: 4px 10px;
+  background: var(--bg2);
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--border2);
+}
+
+.tag.accent {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+.project-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.project-situation {
+  font-size: 0.88rem;
+  color: var(--text2);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.project-bottom {
+  padding: 24px 32px;
+}
+
+.star-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.star-item {}
+
+.star-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.star-text {
+  font-size: 0.84rem;
+  color: var(--text2);
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+.result-highlight {
+  padding: 14px 18px;
+  background: var(--accent-light);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.55;
+  font-weight: 400;
+  border-left: 3px solid var(--accent);
+}
+
+.result-highlight strong { color: var(--accent); }
+
+.project-link {
+  display: inline-flex;
+  align-items: center; gap: 8px;
+  margin-top: 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: gap var(--transition);
+}
+
+.project-link:hover { gap: 12px; }
+
+/* ===== HOW I WORK ===== */
+#approach {
+  background: var(--bg2);
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 60px;
+  align-items: start;
+}
+
+.approach-left {}
+
+.methodology-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border2);
+  transition: all var(--transition);
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.methodology-card.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.methodology-card:hover {
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.method-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 12px;
+}
+
+.method-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.method-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.method-desc {
+  font-size: 0.9rem;
+  color: var(--text2);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Tech stack */
+.stack-section {}
+
+.stack-group {
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.stack-group.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.stack-group-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 12px;
+}
+
+.stack-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+
+.stack-chip {
+  display: inline-flex;
+  align-items: center; gap: 6px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: all var(--transition);
+  cursor: default;
+}
+
+.stack-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.stack-chip .chip-icon {
+  font-size: 1rem;
+}
+
+/* ===== TESTIMONIALS & CONTACT ===== */
+#contact {
+  background: var(--bg);
+}
+
+.testimonials-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.testimonial-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 32px;
+  border: 1px solid var(--border2);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.testimonial-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: 16px; right: 24px;
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.15;
+  font-weight: 900;
+}
+
+.testimonial-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.testimonial-text {
+  font-size: 0.95rem;
+  color: var(--text2);
+  line-height: 1.75;
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 24px;
+}
+
+.testimonial-author {
+  display: flex; align-items: center; gap: 14px;
+}
+
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.author-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.author-role {
+  font-size: 0.78rem;
+  color: var(--text3);
+}
+
+/* Contact section */
+.contact-box {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 56px;
+  border: 1px solid var(--border2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.contact-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.contact-title em { color: var(--accent); font-style: italic; }
+
+.contact-text {
+  font-size: 0.95rem;
+  color: var(--text2);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 32px;
+}
+
+.contact-links {
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.contact-link {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text2);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.contact-link:hover { color: var(--accent); }
+
+.contact-link-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--bg2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.contact-link:hover .contact-link-icon {
+  background: var(--accent-light);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 32px 48px;
+  border-top: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-text {
+  font-size: 0.8rem;
+  color: var(--text3);
+}
+
+.footer-text a { color: var(--accent); text-decoration: none; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== SCROLL PROGRESS ===== */
+.scroll-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 2000;
+  transition: width 0.1s linear;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .hero-photo-col { display: none; }
+}
+
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .menu-toggle { display: flex; }
+  section { padding: calc(var(--nav-h) + 34px + 48px) 24px 60px; }
+  #home { padding-top: calc(var(--nav-h) + 34px + 48px); }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-photo-col { display: none; }
+  .approach-grid, .contact-box { grid-template-columns: 1fr; gap: 40px; }
+  .projects-grid, .testimonials-row { grid-template-columns: 1fr; }
+  .star-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+  .contact-box { padding: 32px 24px; }
+  .cursor, .cursor-ring { display: none; }
+}
+
+/* ===== SMOOTH SCROLL NAV ACTIVE ===== */
+.nav-links a.active { color: var(--text); }
+.nav-links a.active::after { transform: scaleX(1); }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Scroll progress -->
+<div class="scroll-bar" id="scrollBar"></div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a class="nav-logo" href="#home">M<span>.</span>Rizky</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" data-id="nav-home">Beranda</a></li>
+    <li><a href="#career" data-id="nav-career">Karier</a></li>
+    <li><a href="#projects" data-id="nav-projects">Proyek</a></li>
+    <li><a href="#approach" data-id="nav-approach">Metodologi</a></li>
+    <li><a href="#contact" data-id="nav-contact">Kontak</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="nav-btn" id="langToggle" title="Toggle Language">ID</button>
+    <button class="nav-btn" id="themeToggle" title="Toggle Theme">☀️</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" class="mobile-link" data-id="nav-home">Beranda</a>
+  <a href="#career" class="mobile-link" data-id="nav-career">Karier</a>
+  <a href="#projects" class="mobile-link" data-id="nav-projects">Proyek</a>
+  <a href="#approach" class="mobile-link" data-id="nav-approach">Metodologi</a>
+  <a href="#contact" class="mobile-link" data-id="nav-contact">Kontak</a>
+</div>
+
+<!-- Marquee banner -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <!-- items injected by JS -->
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="home">
+  <div class="hero-grid">
+    <!-- LEFT: copy -->
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span data-id="badge-status">Tersedia untuk peluang baru</span>
+      </div>
+      <h1 class="hero-headline">
+        <span data-id="hero-line1">Saya membangun</span><br>
+        <em data-id="hero-line2">sistem yang andal</em><br>
+        <span data-id="hero-line3">& terukur.</span>
+      </h1>
+      <p class="hero-subtext" data-id="hero-sub">
+        Membantu perusahaan mendigitalisasi proses bisnis dan mengoptimalkan efisiensi kerja melalui rekayasa perangkat lunak yang berfokus pada dampak nyata.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">
+          <span data-id="cta-primary">Lihat Portofolio</span>
+          <span>→</span>
+        </a>
+        <a href="#contact" class="btn-outline">
+          <span data-id="cta-secondary">Diskusi Proyek</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- CENTER: photo -->
+    <div class="hero-photo-col">
+      <input type="file" id="photoInput" accept="image/*">
+      <div class="hero-photo-frame" id="photoFrame" title="Klik untuk upload foto kamu">
+        <!-- Inline SVG avatar - works without server -->
+        <svg id="profileSvg" viewBox="0 0 280 373" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F5EDE0"/>
+              <stop offset="100%" stop-color="#E8D5B8"/>
+            </linearGradient>
+            <linearGradient id="darkBgGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2A2218"/>
+              <stop offset="100%" stop-color="#1C1810"/>
+            </linearGradient>
+            <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FDDBB4"/>
+              <stop offset="100%" stop-color="#F0C090"/>
+            </linearGradient>
+            <linearGradient id="shirtGrad" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#D8D0C8"/>
+            </linearGradient>
+            <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3D2B1F"/>
+              <stop offset="100%" stop-color="#5C3D28"/>
+            </linearGradient>
+            <clipPath id="frameClip">
+              <rect width="280" height="373" rx="140" ry="140"/>
+            </clipPath>
+          </defs>
+
+          <!-- Background -->
+          <rect width="280" height="373" rx="140" fill="url(#bgGrad)"/>
+
+          <!-- Subtle background circle decoration -->
+          <circle cx="210" cy="80" r="60" fill="#C8823A" opacity="0.08"/>
+          <circle cx="50" cy="300" r="40" fill="#C8823A" opacity="0.06"/>
+
+          <!-- Body / Shirt -->
+          <ellipse cx="140" cy="390" rx="110" ry="80" fill="url(#shirtGrad)"/>
+          <ellipse cx="140" cy="340" rx="90" ry="60" fill="url(#shirtGrad)"/>
+          <!-- collar -->
+          <path d="M110 270 Q140 290 170 270 L175 320 Q140 310 105 320 Z" fill="#F5F0E8"/>
+
+          <!-- Neck -->
+          <rect x="122" y="235" width="36" height="45" rx="14" fill="url(#skinGrad)"/>
+
+          <!-- Head -->
+          <ellipse cx="140" cy="195" rx="68" ry="78" fill="url(#skinGrad)"/>
+
+          <!-- Hair - top -->
+          <ellipse cx="140" cy="135" rx="68" ry="38" fill="url(#hairGrad)"/>
+          <!-- Hair sides -->
+          <ellipse cx="80" cy="170" rx="22" ry="38" fill="url(#hairGrad)"/>
+          <ellipse cx="200" cy="170" rx="22" ry="38" fill="url(#hairGrad)"/>
+          <!-- Hair top shape -->
+          <path d="M75 145 Q90 110 140 108 Q190 110 205 145 Q190 125 140 122 Q90 125 75 145Z" fill="url(#hairGrad)"/>
+
+          <!-- Ear left -->
+          <ellipse cx="73" cy="198" rx="10" ry="13" fill="#F0C090"/>
+          <!-- Ear right -->
+          <ellipse cx="207" cy="198" rx="10" ry="13" fill="#F0C090"/>
+
+          <!-- Eyes -->
+          <!-- left eye -->
+          <ellipse cx="116" cy="192" rx="10" ry="7" fill="white"/>
+          <ellipse cx="116" cy="193" rx="6" ry="5.5" fill="#3D2B1F"/>
+          <ellipse cx="116" cy="193" rx="3.5" ry="3.5" fill="#1A1008"/>
+          <ellipse cx="118" cy="191" rx="1.5" ry="1.5" fill="white" opacity="0.9"/>
+          <!-- left eyebrow -->
+          <path d="M104 181 Q116 177 128 181" stroke="#3D2B1F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <!-- right eye -->
+          <ellipse cx="164" cy="192" rx="10" ry="7" fill="white"/>
+          <ellipse cx="164" cy="193" rx="6" ry="5.5" fill="#3D2B1F"/>
+          <ellipse cx="164" cy="193" rx="3.5" ry="3.5" fill="#1A1008"/>
+          <ellipse cx="166" cy="191" rx="1.5" ry="1.5" fill="white" opacity="0.9"/>
+          <!-- right eyebrow -->
+          <path d="M152 181 Q164 177 176 181" stroke="#3D2B1F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <!-- Nose -->
+          <path d="M135 200 Q130 218 128 222 Q134 226 140 225 Q146 226 152 222 Q150 218 145 200" fill="#E8A870" opacity="0.5"/>
+          <ellipse cx="133" cy="222" rx="5" ry="3.5" fill="#D8946A" opacity="0.4"/>
+          <ellipse cx="147" cy="222" rx="5" ry="3.5" fill="#D8946A" opacity="0.4"/>
+
+          <!-- Mouth / Smile -->
+          <path d="M124 238 Q140 250 156 238" stroke="#C47050" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M127 238 Q140 246 153 238" fill="#E87060" opacity="0.35"/>
+
+          <!-- Subtle cheek blush -->
+          <ellipse cx="100" cy="215" rx="14" ry="8" fill="#F08060" opacity="0.12"/>
+          <ellipse cx="180" cy="215" rx="14" ry="8" fill="#F08060" opacity="0.12"/>
+
+          <!-- Shirt details - buttons -->
+          <circle cx="140" cy="298" r="2.5" fill="#C0B8A8"/>
+          <circle cx="140" cy="312" r="2.5" fill="#C0B8A8"/>
+
+          <!-- Upload hint overlay (subtle) -->
+          <rect x="0" y="320" width="280" height="53" fill="#C8823A" opacity="0.0" id="uploadOverlay"/>
+        </svg>
+
+        <img id="profileImg" alt="Profile photo" style="display:none;width:100%;height:100%;object-fit:cover;object-position:top center;position:absolute;inset:0;">
+        <div class="photo-accent-dot"></div>
+
+        <!-- hover overlay -->
+        <div class="photo-hover-overlay" onclick="document.getElementById('photoInput').click()">
+          <span>📷</span>
+          <span data-id="photo-upload-label">Upload Foto</span>
+        </div>
+      </div>
+      <p class="photo-upload-hint" id="photoHint">
+        <span onclick="document.getElementById('photoInput').click()" data-id="photo-hint-text">Klik untuk upload foto kamu</span>
+      </p>
+    </div>
+
+    <!-- RIGHT: stats + logos -->
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label" data-id="stat1-label">Tahun Pengalaman</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">12+</div>
+          <div class="stat-label" data-id="stat2-label">Proyek Selesai</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">8+</div>
+          <div class="stat-label" data-id="stat3-label">Klien Puas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20%</div>
+          <div class="stat-label" data-id="stat4-label">Rata-rata Efisiensi</div>
+        </div>
+      </div>
+      <div class="logo-strip">
+        <div class="logo-strip-title" data-id="logo-title">Pernah bekerja bersama</div>
+        <div class="logo-row">
+          <span class="logo-chip">🏢 CV Solusi Digital</span>
+          <span class="logo-chip">🏛️ Dinas Kominfo</span>
+          <span class="logo-chip">🚀 StartupID</span>
+          <span class="logo-chip">📊 PT Data Nusantara</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAREER ===== -->
+<section id="career">
+  <div class="container">
+    <div class="section-eyebrow" data-id="career-eyebrow">Perjalanan Karier</div>
+    <h2 class="section-title" data-id="career-title">Rekam Jejak<br><em style="color:var(--accent);font-style:italic">Profesional</em></h2>
+    <p class="section-desc" data-id="career-desc">Setiap peran membentuk cara saya memandang masalah teknis — dari admin sistem hingga arsitektur solusi digital yang berdampak nyata.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2022 — Sekarang</div>
+        <div class="timeline-role" data-id="career1-role">Full Stack Developer</div>
+        <div class="timeline-company">CV Solusi Digital · Bandung</div>
+        <p class="timeline-desc" data-id="career1-desc">Mengembangkan dan memelihara 4 aplikasi web skala menengah untuk klien dari sektor keuangan dan logistik. Memimpin migrasi dari arsitektur monolitik ke microservices, memangkas waktu deployment rata-rata 60%.</p>
+        <div class="impact-pill">↑ 60% lebih cepat deployment</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2021 — 2022</div>
+        <div class="timeline-role" data-id="career2-role">Web Developer Intern</div>
+        <div class="timeline-company">Dinas Kominfo Jawa Barat · Bandung</div>
+        <p class="timeline-desc" data-id="career2-desc">Mengembangkan portal layanan publik berbasis Laravel & Vue.js dan mengelola rekapitulasi data keuangan bulanan. Sistem pelaporan baru meningkatkan efisiensi rekap sebesar 20% dibanding proses manual sebelumnya.</p>
+        <div class="impact-pill">↑ 20% efisiensi pelaporan</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2019 — 2021</div>
+        <div class="timeline-role" data-id="career3-role">Junior Frontend Developer</div>
+        <div class="timeline-company">StartupID · Remote</div>
+        <p class="timeline-desc" data-id="career3-desc">Bertanggung jawab atas UI/UX implementasi produk SaaS B2B untuk manajemen inventori. Berkolaborasi dalam tim Agile lintas-fungsi dengan sprint 2 minggu, menghasilkan 3 fitur mayor per kuartal.</p>
+        <div class="impact-pill">3 fitur mayor/kuartal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="container">
+    <div class="section-eyebrow" data-id="projects-eyebrow">Portofolio Proyek Utama</div>
+    <h2 class="section-title" data-id="projects-title">Studi Kasus<br><em style="color:var(--accent);font-style:italic">Mendalam</em></h2>
+    <p class="section-desc" data-id="projects-desc">Proyek-proyek yang sudah live dan memberikan dampak terukur bagi bisnis klien.</p>
+
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-num">PROYEK 01</div>
+          <div class="project-tag-row">
+            <span class="tag accent">Live ✓</span>
+            <span class="tag">Laravel</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Vue.js</span>
+          </div>
+          <h3 class="project-title" data-id="proj1-title">Sistem Absensi Web Berbasis Selfie</h3>
+          <p class="project-situation" data-id="proj1-sit">Perusahaan manufaktur dengan 200+ karyawan membutuhkan pencatatan kehadiran yang valid tanpa investasi hardware biometrik yang mahal.</p>
+        </div>
+        <div class="project-bottom">
+          <div class="star-row">
+            <div class="star-item">
+              <div class="star-label" data-id="star-task">Tindakan</div>
+              <p class="star-text" data-id="proj1-task">Membangun sistem absensi web full-stack menggunakan metode Waterfall dengan fitur verifikasi foto selfie dan geolocation real-time.</p>
+            </div>
+            <div class="star-item">
+              <div class="star-label" data-id="star-tech">Teknologi</div>
+              <p class="star-text">Laravel 10, Vue.js 3, MySQL, WebRTC API, Google Maps API</p>
+            </div>
+          </div>
+          <div class="result-highlight" data-id="proj1-result">
+            <strong>Hasil:</strong> Sistem berhasil di-deploy dan aktif digunakan. Waktu rekap absensi turun dari <strong>3 hari → 10 menit</strong> per siklus.
+          </div>
+          <a class="project-link" href="#" data-id="proj-live">Lihat Demo Live →</a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-num">PROYEK 02</div>
+          <div class="project-tag-row">
+            <span class="tag accent">Live ✓</span>
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+          <h3 class="project-title" data-id="proj2-title">Dashboard Keuangan Real-Time</h3>
+          <p class="project-situation" data-id="proj2-sit">Klien keuangan memerlukan visibilitas penuh atas transaksi harian lintas cabang tanpa menunggu laporan akhir bulan yang memakan waktu berminggu-minggu.</p>
+        </div>
+        <div class="project-bottom">
+          <div class="star-row">
+            <div class="star-item">
+              <div class="star-label">Tindakan</div>
+              <p class="star-text" data-id="proj2-task">Merancang arsitektur event-driven dengan WebSocket untuk update data real-time dan dashboard analitik interaktif dengan filter granular.</p>
+            </div>
+            <div class="star-item">
+              <div class="star-label">Teknologi</div>
+              <p class="star-text">React 18, Node.js, PostgreSQL, Socket.io, Chart.js, Docker</p>
+            </div>
+          </div>
+          <div class="result-highlight" data-id="proj2-result">
+            <strong>Hasil:</strong> Siklus pelaporan berkurang dari <strong>4 minggu → real-time</strong>. Manajemen menghemat 8 jam rapat konsolidasi per minggu.
+          </div>
+          <a class="project-link" href="#" data-id="proj-live2">Lihat Demo Live →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APPROACH ===== -->
+<section id="approach">
+  <div class="container">
+    <div class="section-eyebrow" data-id="approach-eyebrow">Bagaimana Saya Bekerja</div>
+    <h2 class="section-title" data-id="approach-title">Metodologi &<br><em style="color:var(--accent);font-style:italic">Tech Stack</em></h2>
+
+    <div class="approach-grid">
+      <div class="approach-left">
+        <div class="methodology-card">
+          <div class="method-header">
+            <div class="method-icon">🔄</div>
+            <div class="method-title">Agile / Scrum</div>
+          </div>
+          <p class="method-desc" data-id="method1-desc">Mengelola sprint 2 minggu dengan daily standup, sprint review, dan retrospektif. Cocok untuk proyek dengan requirement yang dinamis dan membutuhkan adaptasi cepat terhadap feedback klien.</p>
+        </div>
+        <div class="methodology-card">
+          <div class="method-header">
+            <div class="method-icon">📋</div>
+            <div class="method-title">Waterfall</div>
+          </div>
+          <p class="method-desc" data-id="method2-desc">Diterapkan pada proyek dengan spesifikasi yang jelas dan stabil dari awal. Dokumentasi komprehensif di setiap fase — dari analisis kebutuhan, desain sistem, implementasi, hingga testing dan deployment.</p>
+        </div>
+        <div class="methodology-card">
+          <div class="method-header">
+            <div class="method-icon">🔐</div>
+            <div class="method-title" data-id="method3-title">Clean Architecture</div>
+          </div>
+          <p class="method-desc" data-id="method3-desc">Memisahkan domain logic dari infrastruktur. Kode yang mudah di-test, di-maintain, dan di-scale. Menerapkan prinsip SOLID dan clean code untuk menjamin kualitas jangka panjang.</p>
+        </div>
+      </div>
+
+      <div class="stack-section">
+        <div class="stack-group">
+          <div class="stack-group-title" data-id="stack1-title">Frontend</div>
+          <div class="stack-chips">
+            <span class="stack-chip"><span class="chip-icon">⚛️</span> React / Next.js</span>
+            <span class="stack-chip"><span class="chip-icon">💚</span> Vue.js / Nuxt</span>
+            <span class="stack-chip"><span class="chip-icon">🎨</span> Tailwind CSS</span>
+            <span class="stack-chip"><span class="chip-icon">🟦</span> TypeScript</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="stack-group-title" data-id="stack2-title">Backend & Database</div>
+          <div class="stack-chips">
+            <span class="stack-chip"><span class="chip-icon">🐘</span> Laravel / PHP</span>
+            <span class="stack-chip"><span class="chip-icon">🟩</span> Node.js / Express</span>
+            <span class="stack-chip"><span class="chip-icon">🐘</span> PostgreSQL</span>
+            <span class="stack-chip"><span class="chip-icon">🔵</span> MySQL</span>
+            <span class="stack-chip"><span class="chip-icon">🍃</span> MongoDB</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="stack-group-title" data-id="stack3-title">DevOps & Tools</div>
+          <div class="stack-chips">
+            <span class="stack-chip"><span class="chip-icon">🐳</span> Docker</span>
+            <span class="stack-chip"><span class="chip-icon">🐙</span> Git / GitHub</span>
+            <span class="stack-chip"><span class="chip-icon">☁️</span> VPS / Linux</span>
+            <span class="stack-chip"><span class="chip-icon">🔥</span> Firebase</span>
+          </div>
+        </div>
+        <div class="stack-group">
+          <div class="stack-group-title" data-id="stack4-title">Perencanaan & Desain</div>
+          <div class="stack-chips">
+            <span class="stack-chip"><span class="chip-icon">🎯</span> Figma</span>
+            <span class="stack-chip"><span class="chip-icon">📊</span> Jira</span>
+            <span class="stack-chip"><span class="chip-icon">📝</span> Notion</span>
+            <span class="stack-chip"><span class="chip-icon">🔗</span> Postman</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-eyebrow" data-id="contact-eyebrow">Testimoni & Kontak</div>
+    <h2 class="section-title" data-id="contact-title">Apa Kata<br><em style="color:var(--accent);font-style:italic">Mereka</em></h2>
+
+    <div class="testimonials-row">
+      <div class="testimonial-card">
+        <p class="testimonial-text" data-id="testi1">
+          "Rizky adalah developer yang sangat proaktif dan berorientasi hasil. Sistem absensi yang ia bangun berhasil memangkas waktu operasional kami secara signifikan dan zero bug sejak go-live 8 bulan lalu."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">B</div>
+          <div>
+            <div class="author-name">Budi Santoso</div>
+            <div class="author-role" data-id="testi1-role">HRD Manager · CV Solusi Digital</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text" data-id="testi2">
+          "Tim kami sangat terbantu dengan dashboard keuangan yang dibangun Rizky. Kemampuannya memahami kebutuhan bisnis dan menerjemahkannya ke solusi teknis yang elegan sungguh luar biasa."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div>
+            <div class="author-name">Sari Dewi</div>
+            <div class="author-role" data-id="testi2-role">CFO · PT Data Nusantara</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <div>
+        <h3 class="contact-title" data-id="contact-box-title">Siap <em>berkolaborasi</em>?</h3>
+        <p class="contact-text" data-id="contact-box-desc">Terbuka untuk proyek freelance, diskusi arsitektur sistem, atau bergabung dengan tim yang berdedikasi membangun produk berdampak nyata.</p>
+        <a href="mailto:hello@mrizky.dev" class="btn-primary" style="display:inline-flex">
+          <span data-id="contact-cta">Kirim Pesan</span>
+          <span>✉️</span>
+        </a>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="#">
+          <div class="contact-link-icon">📧</div>
+          <span>hello@mrizky.dev</span>
+        </a>
+        <a class="contact-link" href="#">
+          <div class="contact-link-icon">💼</div>
+          <span>linkedin.com/in/mrizky</span>
+        </a>
+        <a class="contact-link" href="#">
+          <div class="contact-link-icon">🐙</div>
+          <span>github.com/mrizky</span>
+        </a>
+        <a class="contact-link" href="#">
+          <div class="contact-link-icon">📱</div>
+          <span>+62 812-3456-7890</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-text">© 2025 <a href="#">M. Rizky</a> — Built with precision & purpose.</div>
+  <div class="footer-text" data-id="footer-text">Dibuat dengan ❤️ di Bandung, Indonesia</div>
+</footer>
+
+<script>
+/* ===== TRANSLATIONS ===== */
+const translations = {
+  id: {
+    'nav-home': 'Beranda', 'nav-career': 'Karier', 'nav-projects': 'Proyek',
+    'nav-approach': 'Metodologi', 'nav-contact': 'Kontak',
+    'badge-status': 'Tersedia untuk peluang baru',
+    'hero-line1': 'Saya membangun', 'hero-line2': 'sistem yang andal', 'hero-line3': '& terukur.',
+    'hero-sub': 'Membantu perusahaan mendigitalisasi proses bisnis dan mengoptimalkan efisiensi kerja melalui rekayasa perangkat lunak yang berfokus pada dampak nyata.',
+    'cta-primary': 'Lihat Portofolio', 'cta-secondary': 'Diskusi Proyek',
+    'stat1-label': 'Tahun Pengalaman', 'stat2-label': 'Proyek Selesai',
+    'stat3-label': 'Klien Puas', 'stat4-label': 'Rata-rata Efisiensi',
+    'logo-title': 'Pernah bekerja bersama',
+    'career-eyebrow': 'Perjalanan Karier',
+    'career-title': 'Rekam Jejak Profesional',
+    'career-desc': 'Setiap peran membentuk cara saya memandang masalah teknis — dari admin sistem hingga arsitektur solusi digital yang berdampak nyata.',
+    'career1-role': 'Full Stack Developer', 'career2-role': 'Web Developer Intern', 'career3-role': 'Junior Frontend Developer',
+    'career1-desc': 'Mengembangkan dan memelihara 4 aplikasi web skala menengah untuk klien dari sektor keuangan dan logistik. Memimpin migrasi dari arsitektur monolitik ke microservices, memangkas waktu deployment rata-rata 60%.',
+    'career2-desc': 'Mengembangkan portal layanan publik berbasis Laravel & Vue.js dan mengelola rekapitulasi data keuangan bulanan. Sistem pelaporan baru meningkatkan efisiensi rekap sebesar 20% dibanding proses manual.',
+    'career3-desc': 'Bertanggung jawab atas UI/UX implementasi produk SaaS B2B untuk manajemen inventori. Berkolaborasi dalam tim Agile lintas-fungsi dengan sprint 2 minggu.',
+    'projects-eyebrow': 'Portofolio Proyek Utama', 'projects-title': 'Studi Kasus Mendalam',
+    'projects-desc': 'Proyek-proyek yang sudah live dan memberikan dampak terukur bagi bisnis klien.',
+    'proj1-title': 'Sistem Absensi Web Berbasis Selfie',
+    'proj1-sit': 'Perusahaan manufaktur dengan 200+ karyawan membutuhkan pencatatan kehadiran yang valid tanpa investasi hardware biometrik yang mahal.',
+    'star-task': 'Tindakan', 'star-tech': 'Teknologi',
+    'proj1-task': 'Membangun sistem absensi web full-stack menggunakan metode Waterfall dengan fitur verifikasi foto selfie dan geolocation real-time.',
+    'proj1-result': '<strong>Hasil:</strong> Sistem berhasil di-deploy dan aktif digunakan. Waktu rekap absensi turun dari <strong>3 hari → 10 menit</strong> per siklus.',
+    'proj2-title': 'Dashboard Keuangan Real-Time',
+    'proj2-sit': 'Klien keuangan memerlukan visibilitas penuh atas transaksi harian lintas cabang tanpa menunggu laporan akhir bulan.',
+    'proj2-task': 'Merancang arsitektur event-driven dengan WebSocket untuk update data real-time dan dashboard analitik interaktif.',
+    'proj2-result': '<strong>Hasil:</strong> Siklus pelaporan berkurang dari <strong>4 minggu → real-time</strong>. Menghemat 8 jam rapat konsolidasi per minggu.',
+    'proj-live': 'Lihat Demo Live →', 'proj-live2': 'Lihat Demo Live →',
+    'approach-eyebrow': 'Bagaimana Saya Bekerja', 'approach-title': 'Metodologi & Tech Stack',
+    'method1-desc': 'Mengelola sprint 2 minggu dengan daily standup, sprint review, dan retrospektif. Cocok untuk proyek dengan requirement yang dinamis dan membutuhkan adaptasi cepat.',
+    'method2-desc': 'Diterapkan pada proyek dengan spesifikasi yang jelas dan stabil. Dokumentasi komprehensif di setiap fase — dari analisis kebutuhan hingga deployment.',
+    'method3-title': 'Clean Architecture', 'method3-desc': 'Memisahkan domain logic dari infrastruktur. Kode yang mudah di-test, di-maintain, dan di-scale. Menerapkan prinsip SOLID untuk kualitas jangka panjang.',
+    'stack1-title': 'Frontend', 'stack2-title': 'Backend & Database',
+    'stack3-title': 'DevOps & Tools', 'stack4-title': 'Perencanaan & Desain',
+    'contact-eyebrow': 'Testimoni & Kontak', 'contact-title': 'Apa Kata Mereka',
+    'testi1': '"Rizky adalah developer yang sangat proaktif dan berorientasi hasil. Sistem absensi yang ia bangun berhasil memangkas waktu operasional kami secara signifikan dan zero bug sejak go-live 8 bulan lalu."',
+    'testi1-role': 'HRD Manager · CV Solusi Digital',
+    'testi2': '"Tim kami sangat terbantu dengan dashboard keuangan yang dibangun Rizky. Kemampuannya memahami kebutuhan bisnis dan menerjemahkannya ke solusi teknis yang elegan sungguh luar biasa."',
+    'testi2-role': 'CFO · PT Data Nusantara',
+    'contact-box-title': 'Siap <em>berkolaborasi</em>?',
+    'contact-box-desc': 'Terbuka untuk proyek freelance, diskusi arsitektur sistem, atau bergabung dengan tim yang berdedikasi membangun produk berdampak nyata.',
+    'contact-cta': 'Kirim Pesan',
+    'footer-text': 'Dibuat dengan ❤️ di Bandung, Indonesia'
+  },
+  en: {
+    'nav-home': 'Home', 'nav-career': 'Career', 'nav-projects': 'Projects',
+    'nav-approach': 'Approach', 'nav-contact': 'Contact',
+    'badge-status': 'Available for new opportunities',
+    'hero-line1': 'I build', 'hero-line2': 'reliable systems', 'hero-line3': '& scalable.',
+    'hero-sub': 'Helping companies digitize business processes and optimize operational efficiency through software engineering focused on real, measurable impact.',
+    'cta-primary': 'View Portfolio', 'cta-secondary': 'Discuss a Project',
+    'stat1-label': 'Years Experience', 'stat2-label': 'Projects Completed',
+    'stat3-label': 'Satisfied Clients', 'stat4-label': 'Avg. Efficiency Gain',
+    'logo-title': 'Previously worked with',
+    'career-eyebrow': 'Career Journey',
+    'career-title': 'Professional Track Record',
+    'career-desc': 'Each role has shaped how I approach technical problems — from system admin to digital solution architecture with real-world impact.',
+    'career1-role': 'Full Stack Developer', 'career2-role': 'Web Developer Intern', 'career3-role': 'Junior Frontend Developer',
+    'career1-desc': 'Developed and maintained 4 mid-scale web applications for clients in finance and logistics. Led migration from monolithic to microservices architecture, reducing average deployment time by 60%.',
+    'career2-desc': 'Built a public service portal using Laravel & Vue.js and managed monthly financial data consolidation. New reporting system improved efficiency by 20% over manual processes.',
+    'career3-desc': 'Responsible for UI/UX implementation of a B2B SaaS inventory management product. Collaborated in cross-functional Agile teams with 2-week sprints.',
+    'projects-eyebrow': 'Featured Projects', 'projects-title': 'Deep-Dive Case Studies',
+    'projects-desc': 'Live projects that have delivered measurable business impact for clients.',
+    'proj1-title': 'Selfie-Based Web Attendance System',
+    'proj1-sit': 'A manufacturing company with 200+ employees needed valid attendance tracking without expensive biometric hardware investment.',
+    'star-task': 'Action', 'star-tech': 'Technology',
+    'proj1-task': 'Built a full-stack web attendance system using Waterfall methodology with selfie verification and real-time geolocation features.',
+    'proj1-result': '<strong>Result:</strong> System successfully deployed and actively used. Attendance recap time dropped from <strong>3 days → 10 minutes</strong> per cycle.',
+    'proj2-title': 'Real-Time Financial Dashboard',
+    'proj2-sit': 'A financial client needed full visibility into daily cross-branch transactions without waiting for end-of-month reports.',
+    'proj2-task': 'Designed an event-driven architecture with WebSocket for real-time data updates and an interactive analytics dashboard.',
+    'proj2-result': '<strong>Result:</strong> Reporting cycle reduced from <strong>4 weeks → real-time</strong>. Management saves 8 hours of consolidation meetings per week.',
+    'proj-live': 'View Live Demo →', 'proj-live2': 'View Live Demo →',
+    'approach-eyebrow': 'How I Work', 'approach-title': 'Methodology & Tech Stack',
+    'method1-desc': 'Managing 2-week sprints with daily standups, sprint reviews, and retrospectives. Ideal for projects with dynamic requirements needing rapid adaptation to client feedback.',
+    'method2-desc': 'Applied to projects with clear, stable specifications. Comprehensive documentation at each phase — from requirements analysis to deployment.',
+    'method3-title': 'Clean Architecture', 'method3-desc': 'Separating domain logic from infrastructure. Code that is easy to test, maintain, and scale. Applying SOLID principles for long-term quality.',
+    'stack1-title': 'Frontend', 'stack2-title': 'Backend & Database',
+    'stack3-title': 'DevOps & Tools', 'stack4-title': 'Planning & Design',
+    'contact-eyebrow': 'Testimonials & Contact', 'contact-title': 'What They Say',
+    'testi1': '"Rizky is an extremely proactive and result-oriented developer. The attendance system he built significantly reduced our operational time and has been zero-bug since going live 8 months ago."',
+    'testi1-role': 'HRD Manager · CV Solusi Digital',
+    'testi2': '"Our team has greatly benefited from the financial dashboard Rizky built. His ability to understand business needs and translate them into elegant technical solutions is truly remarkable."',
+    'testi2-role': 'CFO · PT Data Nusantara',
+    'contact-box-title': 'Ready to <em>collaborate</em>?',
+    'contact-box-desc': 'Open to freelance projects, system architecture discussions, or joining a dedicated team building products with real impact.',
+    'contact-cta': 'Send a Message',
+    'footer-text': 'Built with ❤️ in Bandung, Indonesia'
+  }
+};
+
+/* ===== LANGUAGE TOGGLE ===== */
+let currentLang = 'id';
+const langBtn = document.getElementById('langToggle');
+
+function applyLang(lang) {
+  currentLang = lang;
+  document.documentElement.setAttribute('data-lang', lang);
+  langBtn.textContent = lang.toUpperCase();
+  const t = translations[lang];
+  document.querySelectorAll('[data-id]').forEach(el => {
+    const key = el.getAttribute('data-id');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+}
+
+langBtn.addEventListener('click', () => {
+  applyLang(currentLang === 'id' ? 'en' : 'id');
+});
+
+/* ===== THEME TOGGLE ===== */
+const themeBtn = document.getElementById('themeToggle');
+let isDark = false;
+
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeBtn.textContent = isDark ? '🌙' : '☀️';
+});
+
+/* ===== MOBILE MENU ===== */
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+let menuOpen = false;
+
+menuToggle.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileNav.classList.toggle('open', menuOpen);
+  menuToggle.querySelectorAll('span')[0].style.transform = menuOpen ? 'rotate(45deg) translateY(6.5px)' : '';
+  menuToggle.querySelectorAll('span')[1].style.transform = menuOpen ? 'rotate(-45deg) translateY(-6.5px)' : '';
+});
+
+mobileNav.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    menuOpen = false;
+    mobileNav.classList.remove('open');
+    menuToggle.querySelectorAll('span').forEach(s => s.style.transform = '');
+  });
+});
+
+/* ===== CURSOR ===== */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let cx = 0, cy = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  cx = e.clientX; cy = e.clientY;
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
+});
+
+function animateRing() {
+  rx += (cx - rx) * 0.12;
+  ry += (cy - ry) * 0.12;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+/* ===== SCROLL PROGRESS ===== */
+const scrollBar = document.getElementById('scrollBar');
+window.addEventListener('scroll', () => {
+  const prog = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  scrollBar.style.width = (prog * 100) + '%';
+});
+
+/* ===== INTERSECTION OBSERVER ===== */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.timeline-item, .project-card, .methodology-card, .stack-group, .testimonial-card').forEach(el => observer.observe(el));
+
+/* ===== STAGGER DELAYS ===== */
+document.querySelectorAll('.timeline-item').forEach((el, i) => el.style.transitionDelay = (i * 0.15) + 's');
+document.querySelectorAll('.project-card').forEach((el, i) => el.style.transitionDelay = (i * 0.15) + 's');
+document.querySelectorAll('.stack-group').forEach((el, i) => el.style.transitionDelay = (i * 0.12) + 's');
+document.querySelectorAll('.testimonial-card').forEach((el, i) => el.style.transitionDelay = (i * 0.15) + 's');
+
+/* ===== ACTIVE NAV ===== */
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navAs.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-40% 0px -40% 0px' });
+
+sections.forEach(s => navObserver.observe(s));
+
+/* ===== MARQUEE BUILD ===== */
+(function() {
+  const text = 'INI HANYA CONTOH DESAIN';
+  const track = document.getElementById('marqueeTrack');
+  // duplicate for seamless loop
+  for (let i = 0; i < 20; i++) {
+    const item = document.createElement('span');
+    item.className = 'marquee-item';
+    item.textContent = text;
+    track.appendChild(item);
+  }
+})();
+
+/* ===== PHOTO UPLOAD ===== */
+const photoInput = document.getElementById('photoInput');
+const photoFrame = document.getElementById('photoFrame');
+const photoPlaceholder = document.getElementById('photoPlaceholder');
+const photoHint = document.getElementById('photoHint');
+
+photoInput.addEventListener('change', function() {
+  const file = this.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const img = document.getElementById('profileImg');
+  const svg = document.getElementById('profileSvg');
+  img.src = url;
+  img.style.display = 'block';
+  if (svg) svg.style.display = 'none';
+  photoHint.innerHTML = '<span onclick="document.getElementById(\'photoInput\').click()" data-id="photo-hint-text">Ganti foto</span>';
+});
+
+
+function animateCounters() {
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = parseFloat(el.textContent);
+    const suffix = el.textContent.replace(/[\d.]/g, '');
+    if (isNaN(target)) return;
+    let current = 0;
+    const inc = target / 50;
+    const timer = setInterval(() => {
+      current = Math.min(current + inc, target);
+      el.textContent = (current % 1 === 0 ? Math.round(current) : current.toFixed(0)) + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 30);
+  });
+}
+
+const heroObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    animateCounters();
+    heroObs.disconnect();
+  }
+}, { threshold: 0.3 });
+
+heroObs.observe(document.querySelector('#home'));
+</script>
+</body>
+</html>
